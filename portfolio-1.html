@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dev Portfolio</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.0.0/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,sans-serif;color:#2C2C2A;background:#fff}
+nav{display:flex;align-items:center;justify-content:space-between;padding:1.2rem 2rem;border-bottom:1px solid #e5e5e5;position:sticky;top:0;background:#fff;z-index:10}
+.logo{font-size:17px;font-weight:600;letter-spacing:-0.3px}.logo span{color:#534AB7}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{font-size:14px;color:#5F5E5A;text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:#2C2C2A}
+.nav-cta{background:#534AB7;color:#fff!important;padding:7px 18px;border-radius:8px;font-size:14px;font-weight:500;text-decoration:none}
+.nav-cta:hover{background:#3C3489!important}
+.hero{padding:5rem 2rem 4rem;max-width:780px;margin:0 auto;text-align:center}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;background:#EEEDFE;color:#534AB7;font-size:13px;font-weight:500;padding:5px 14px;border-radius:100px;margin-bottom:1.5rem}
+.hero h1{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:600;line-height:1.2;letter-spacing:-0.5px;margin-bottom:1.2rem}
+.hero h1 em{font-style:normal;color:#534AB7}
+.hero p{font-size:17px;color:#5F5E5A;line-height:1.7;max-width:560px;margin:0 auto 2rem}
+.hero-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn-primary{background:#534AB7;color:#fff;padding:12px 28px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none;border:none;cursor:pointer;transition:background 0.2s;display:inline-block}
+.btn-primary:hover{background:#3C3489}
+.btn-secondary{background:transparent;color:#2C2C2A;padding:12px 28px;border-radius:8px;font-size:15px;font-weight:500;text-decoration:none;border:1px solid #ccc;cursor:pointer;transition:background 0.2s;display:inline-block}
+.btn-secondary:hover{background:#F1EFE8}
+.stats-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#e5e5e5;border:1px solid #e5e5e5;border-radius:12px;overflow:hidden;max-width:700px;margin:3rem auto 0}
+.stat{background:#fff;padding:1.2rem;text-align:center}
+.stat-num{font-size:26px;font-weight:600;color:#534AB7;display:block}
+.stat-label{font-size:13px;color:#888780;margin-top:2px}
+.section{padding:4rem 2rem;max-width:780px;margin:0 auto}
+.section-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:#534AB7;margin-bottom:1rem}
+.section-title{font-size:clamp(1.4rem,3vw,1.9rem);font-weight:600;letter-spacing:-0.3px;margin-bottom:0.6rem}
+.section-sub{font-size:16px;color:#5F5E5A;line-height:1.7;margin-bottom:2.5rem}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}
+.service-card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:1.2rem 1.4rem;transition:border-color 0.2s}
+.service-card:hover{border-color:#AFA9EC}
+.service-icon{width:36px;height:36px;background:#EEEDFE;border-radius:8px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.service-icon i{font-size:18px;color:#534AB7}
+.service-card h3{font-size:15px;font-weight:600;margin-bottom:6px}
+.service-card p{font-size:13px;color:#5F5E5A;line-height:1.6}
+.projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px}
+.project-card{background:#F1EFE8;border-radius:12px;overflow:hidden;border:1px solid #e5e5e5}
+.project-thumb{height:110px;display:flex;align-items:center;justify-content:center}
+.project-thumb.t1{background:#EEEDFE}
+.project-thumb.t2{background:#E1F5EE}
+.project-thumb.t3{background:#FAEEDA}
+.project-info{padding:1rem 1.2rem;background:#fff}
+.project-info h3{font-size:14px;font-weight:600;margin-bottom:4px}
+.project-info p{font-size:13px;color:#5F5E5A;line-height:1.5}
+.project-tag{display:inline-block;font-size:11px;background:#F1EFE8;border:1px solid #e5e5e5;border-radius:100px;padding:3px 10px;margin-top:10px;color:#5F5E5A}
+.contact-wrap{display:grid;grid-template-columns:1fr 1.5fr;gap:2rem;align-items:start}
+.contact-info h2{font-size:1.5rem;font-weight:600;margin-bottom:0.8rem}
+.contact-info p{font-size:15px;color:#5F5E5A;line-height:1.7;margin-bottom:1.5rem}
+.contact-detail{display:flex;align-items:center;gap:10px;margin-bottom:12px;font-size:14px;color:#5F5E5A}
+.contact-detail i{font-size:17px;color:#534AB7}
+.avail-badge{display:inline-flex;align-items:center;gap:6px;background:#EAF3DE;color:#3B6D11;font-size:13px;font-weight:500;padding:6px 14px;border-radius:100px;margin-top:0.5rem}
+.avail-dot{width:7px;height:7px;border-radius:50%;background:#639922;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.4}}
+.form-card{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:1.5rem}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:13px;font-weight:500;color:#5F5E5A;margin-bottom:5px}
+.form-group input,.form-group select,.form-group textarea{width:100%;font-size:14px;padding:9px 12px;border:1px solid #ddd;border-radius:8px;background:#f9f9f8;color:#2C2C2A;outline:none;transition:border-color 0.2s;font-family:inherit}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:#534AB7;box-shadow:0 0 0 3px #EEEDFE;background:#fff}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-submit{width:100%;background:#534AB7;color:#fff;border:none;border-radius:8px;padding:12px;font-size:15px;font-weight:500;cursor:pointer;transition:background 0.2s;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px}
+.field-error{display:none;font-size:12px;color:#A32D2D;margin-top:4px}
+[aria-invalid="true"]{border-color:#E24B4A!important;box-shadow:0 0 0 3px #FCEBEB!important}
+[data-fs-error]:not(:empty){display:block;font-size:12px;color:#A32D2D;margin-top:4px}
+.form-error-banner{display:none;align-items:center;gap:8px;background:#FCEBEB;color:#A32D2D;font-size:13px;border-radius:8px;padding:10px 14px;margin-bottom:12px}
+.form-error-banner:not(:empty){display:flex}
+.form-error-banner i{font-size:16px;flex-shrink:0}
+.form-submit:disabled{opacity:0.65;cursor:not-allowed}
+.success-msg{text-align:center;padding:2.5rem 1rem}
+.success-msg i{font-size:2.5rem;color:#639922;margin-bottom:0.6rem;display:block}
+footer{border-top:1px solid #e5e5e5;padding:1.5rem 2rem;display:flex;align-items:center;justify-content:space-between;font-size:13px;color:#888780}
+.footer-links{display:flex;gap:1.2rem}
+.footer-links a{color:#888780;text-decoration:none}
+.footer-links a:hover{color:#2C2C2A}
+@media(max-width:600px){
+  .contact-wrap,.form-row,.stats-bar{grid-template-columns:1fr}
+  nav{padding:1rem}.nav-links{gap:1rem}
+  .hero{padding:3rem 1rem 2.5rem}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">dev<span>.</span>portfolio</div>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#contact" class="nav-cta">Hire me</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow"><i class="ti ti-map-pin"></i> Based in Patna, Bihar · Available worldwide</div>
+  <h1>I build <em>web & app experiences</em> people actually use</h1>
+  <p>Full-stack developer crafting fast, beautiful, and functional digital products — from single-page apps to complex platforms.</p>
+  <div class="hero-actions">
+    <a href="#contact" class="btn-primary">Book a free call</a>
+    <a href="#work" class="btn-secondary">See my work</a>
+  </div>
+  <div class="stats-bar">
+    <div class="stat"><span class="stat-num">50+</span><span class="stat-label">Projects delivered</span></div>
+    <div class="stat"><span class="stat-num">4 yrs</span><span class="stat-label">Experience</span></div>
+    <div class="stat"><span class="stat-num">100%</span><span class="stat-label">Client satisfaction</span></div>
+  </div>
+</div>
+
+<div class="section" id="services">
+  <div class="section-label">What I do</div>
+  <div class="section-title">Services built around your goals</div>
+  <div class="section-sub">Every project starts with understanding what you need — then building exactly that, no bloat.</div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-layout-dashboard"></i></div>
+      <h3>Web Development</h3>
+      <p>Custom websites and web apps using React, Next.js, and modern frameworks.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-device-mobile"></i></div>
+      <h3>App Development</h3>
+      <p>Cross-platform mobile apps built with React Native for iOS and Android.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-server"></i></div>
+      <h3>Backend & APIs</h3>
+      <p>Scalable backend systems, REST & GraphQL APIs, databases, and cloud deployments.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-refresh"></i></div>
+      <h3>Maintenance & Fixes</h3>
+      <p>Ongoing support, performance optimization, and bug fixes for existing projects.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="work" style="padding-top:0">
+  <div class="section-label">Recent projects</div>
+  <div class="section-title">A few things I've built</div>
+  <div class="section-sub">From MVPs to full products — here's a sample of what I've shipped.</div>
+  <div class="projects-grid">
+    <div class="project-card">
+      <div class="project-thumb t1"><i class="ti ti-shopping-cart" style="font-size:2.5rem;color:#534AB7"></i></div>
+      <div class="project-info">
+        <h3>E-commerce Platform</h3>
+        <p>Full-stack store with payments, inventory, and admin dashboard.</p>
+        <span class="project-tag">Next.js · Stripe</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb t2"><i class="ti ti-chart-line" style="font-size:2.5rem;color:#0F6E56"></i></div>
+      <div class="project-info">
+        <h3>SaaS Analytics App</h3>
+        <p>Real-time data dashboard with user auth and subscription billing.</p>
+        <span class="project-tag">React · Node.js</span>
+      </div>
+    </div>
+    <div class="project-card">
+      <div class="project-thumb t3"><i class="ti ti-calendar" style="font-size:2.5rem;color:#854F0B"></i></div>
+      <div class="project-info">
+        <h3>Booking System</h3>
+        <p>Appointment scheduling app with SMS reminders and calendar sync.</p>
+        <span class="project-tag">React Native · Firebase</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section" id="contact" style="padding-top:0">
+  <div class="section-label">Get in touch</div>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <h2>Let's build something together</h2>
+      <p>Tell me about your project and I'll get back to you within 24 hours to schedule a free consultation call.</p>
+      <div class="contact-detail"><i class="ti ti-mail"></i> rizwangamer33@gmail.com</div>
+      <div class="contact-detail"><i class="ti ti-brand-whatsapp"></i> +91 87570 50321</div>
+      <div class="contact-detail"><i class="ti ti-map-pin"></i> Patna, Bihar, India</div>
+      <div class="avail-badge"><span class="avail-dot"></span> Available for new projects</div>
+    </div>
+    <div class="form-card">
+      <div data-fs-success style="display:none" id="success-msg">
+        <i class="ti ti-circle-check"></i>
+        <strong style="display:block;font-size:17px;margin-bottom:6px">Message sent!</strong>
+        <span style="font-size:14px;color:#5F5E5A">I'll reply within 24 hours. Looking forward to working with you.</span>
+      </div>
+      <div data-fs-error class="form-error-banner" style="display:none">
+        <i class="ti ti-alert-circle"></i>
+        <span data-fs-error></span>
+      </div>
+      <form id="contact-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="f-name">Your name</label>
+            <input type="text" id="f-name" name="name" placeholder="Rahul Sharma" required data-fs-field>
+            <span class="field-error" data-fs-error="name"></span>
+          </div>
+          <div class="form-group">
+            <label for="f-email">Email address</label>
+            <input type="email" id="f-email" name="email" placeholder="rahul@email.com" required data-fs-field>
+            <span class="field-error" data-fs-error="email"></span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="f-type">Project type</label>
+          <select id="f-type" name="project_type" required data-fs-field>
+            <option value="">Select a service…</option>
+            <option>Website / Landing page</option>
+            <option>Web application</option>
+            <option>Mobile app</option>
+            <option>Backend / API</option>
+            <option>Maintenance / Bug fixes</option>
+            <option>Other</option>
+          </select>
+          <span class="field-error" data-fs-error="project_type"></span>
+        </div>
+        <div class="form-group">
+          <label for="f-budget">Budget range</label>
+          <select id="f-budget" name="budget">
+            <option value="">Select a range…</option>
+            <option>Under ₹25,000</option>
+            <option>₹25,000 – ₹75,000</option>
+            <option>₹75,000 – ₹2,00,000</option>
+            <option>₹2,00,000+</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="f-msg">Tell me about your project</label>
+          <textarea id="f-msg" name="message" placeholder="What are you building? Any deadline or specific requirements?" data-fs-field></textarea>
+          <span class="field-error" data-fs-error="message"></span>
+        </div>
+        <button class="form-submit" type="submit" data-fs-submit-btn>
+          <i class="ti ti-send"></i>
+          <span>Send message</span>
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <span>© 2026 dev.portfolio · Made with care</span>
+  <div class="footer-links">
+    <a href="#">GitHub</a>
+    <a href="#">LinkedIn</a>
+    <a href="#">Twitter</a>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const t=document.querySelector(a.getAttribute('href'));
+    if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}
+  })
+})
+window.formspree = window.formspree || function(){ (formspree.q = formspree.q || []).push(arguments); };
+formspree('initForm', { formElement: '#contact-form', formId: 'xeewnpry' });
+</script>
+<script src="https://unpkg.com/@formspree/ajax@1" defer></script>
+</body>
+</html>
